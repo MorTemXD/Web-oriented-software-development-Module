@@ -1,0 +1,169 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "trains"
+    "tracks";
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  gap: 20px;
+  padding: 20px;
+}
+
+.app-header { grid-area: header; }
+.train-monitor { grid-area: trains; }
+.track-status { grid-area: tracks; }
+
+@media (min-width: 1024px) {
+  .app-container {
+    grid-template-areas:
+      "header header"
+      "trains tracks";
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.widget {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.widget h2 {
+  margin-top: 0;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  color: #0056b3;
+}
+
+.app-header {
+  background-color: #004a99;
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.train-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.train-table th,
+.train-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.train-table th {
+  background-color: #f9f9f9;
+  font-weight: 600;
+}
+
+.status-select {
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.status-delayed {
+  color: #d9534f;
+  font-weight: bold;
+}
+.status-ontime {
+  color: #5cb85c;
+  font-weight: bold;
+}
+.status-maintenance {
+  background-color: #fcf8e3;
+  color: #8a6d3b;
+  font-weight: bold;
+}
+.status-damaged {
+  background-color: #f2dede;
+  color: #a94442;
+  font-weight: bold;
+}
+
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.track-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 15px;
+  background-color: #fafafa;
+}
+
+.track-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+}
+
+.track-card p {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+}
+
+.add-form {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #eee;
+}
+
+.add-form h3 {
+  margin-top: 0;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-row input[type="text"] {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.add-button {
+  padding: 8px 15px;
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.add-button:hover {
+  background-color: #004a99;
+}

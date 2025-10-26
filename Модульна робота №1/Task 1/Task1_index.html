@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Завдання 1: Панель Диспетчера (HTML/CSS)</title>
+    <link rel="stylesheet" href="Task1_style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header widget">
+        <h1>Веб-панель диспетчера станції</h1>
+      </header>
+
+      <section class="train-monitor widget">
+        <h2>Моніторинг руху поїздів</h2>
+        <table class="train-table">
+          <thead>
+            <tr>
+              <th>Поїзд</th>
+              <th>Маршрут</th>
+              <th>Статус</th>
+              <th>Затримка (хв)</th>
+              <th>Дія (Змінити статус)</th>
+            </tr>
+          </thead>
+          <tbody id="train-table-body">
+            <tr>
+              <td>IC 715</td>
+              <td>Київ - Львів</td>
+              <td class="status-ontime">On Time</td>
+              <td>—</td>
+              <td>
+                <select class="status-select">
+                  <option selected>Вчасно</option>
+                  <option>Затримується</option>
+                  <option>Прибув</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>IC 738</td>
+              <td>Запоріжжя - Київ</td>
+              <td class="status-delayed">Delayed</td>
+              <td>45</td>
+              <td>
+                <select class="status-select">
+                  <option>Вчасно</option>
+                  <option selected>Затримується</option>
+                  <option>Прибув</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>RE 081</td>
+              <td>Одеса - Харків</td>
+              <td class="status-ontime">On Time</td>
+              <td>—</td>
+              <td>
+                <select class="status-select">
+                  <option selected>Вчасно</option>
+                  <option>Затримується</option>
+                  <option>Прибув</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <form class="add-form">
+          <h3>Додати новий поїзд</h3>
+          <div class="form-row">
+            <input type="text" placeholder="Назва (напр. IC 715)" />
+            <input type="text" placeholder="Маршрут (напр. Київ - Львів)" />
+            <button type="submit" class="add-button">Додати поїзд</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="track-status widget">
+        <h2>Стан колій</h2>
+        <div class="track-grid" id="track-grid-container">
+          <div class="track-card">
+            <h3>Ділянка: A1 (Київ-Пас.)</h3>
+            <p>Стан: Good</p>
+            <select class="status-select">
+              <option selected>Добра</option>
+              <option>Обслуговування</option>
+              <option>Пошкоджена</option>
+            </select>
+          </div>
+          <div class="track-card status-maintenance">
+            <h3>Ділянка: B1 (Фастів)</h3>
+            <p>Стан: Maintenance</p>
+            <select class="status-select">
+              <option>Добра</option>
+              <option selected>Обслуговування</option>
+              <option>Пошкоджена</option>
+            </select>
+          </div>
+          <div class="track-card">
+            <h3>Ділянка: A2 (Київ-Пас.)</h3>
+            <p>Стан: Good</p>
+            <select class="status-select">
+              <option selected>Добра</option>
+              <option>Обслуговування</option>
+              <option>Пошкоджена</option>
+            </select>
+          </div>
+        </div>
+
+        <form class="add-form">
+          <h3>Додати нову ділянку</h3>
+          <div class="form-row">
+            <input
+              type="text"
+              placeholder="Назва ділянки (напр. E1 (Жмеринка))"
+            />
+            <button type="submit" class="add-button">Додати ділянку</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
